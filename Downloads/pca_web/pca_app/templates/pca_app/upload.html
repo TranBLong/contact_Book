@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PCA Web</title>
+</head>
+<body>
+    <h1>Kết quả PCA từ file mặc định</h1>
+
+    {% if result %}
+        <h2>Kết quả PCA (2 component đầu)</h2>
+        <table border="1">
+            <tr>
+                {% for i in result.0 %}
+                    <th>PC{{ forloop.counter }}</th>
+                {% endfor %}
+            </tr>
+            {% for row in result %}
+            <tr>
+                {% for val in row %}
+                    <td>{{ val|floatformat:2 }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+
+    {% if img %}
+        <h2>Biểu đồ PCA 2D</h2>
+        <img src="data:image/png;base64,{{ img }}" alt="PCA plot">
+    {% endif %}
+</body>
+</html>

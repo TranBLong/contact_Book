@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>K-Means Demo</title>
+</head>
+<body>
+    <h1>K-Means Clustering Demo</h1>
+
+    <h3>Dữ liệu gốc:</h3>
+    <img src="data:image/png;base64,{{ original_chart }}" />
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Chạy K-Means</button>
+    </form>
+
+    {% if clustered_chart %}
+        <div id="results">
+            <h3>Kết quả sau khi phân cụm:</h3>
+            <img src="data:image/png;base64,{{ clustered_chart }}" />
+
+            <h3>Tâm cụm cuối cùng:</h3>
+            <pre>{{ centers }}</pre>
+
+            <h3>Số vòng lặp:</h3>
+            <p>{{ it }}</p>
+        </div>
+    {% endif %}
+</body>
+</html>

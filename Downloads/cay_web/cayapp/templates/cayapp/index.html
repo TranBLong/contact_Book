@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Decision Tree Classifier</title>
+</head>
+<body>
+    <h1>Decision Tree Classifier</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% for feat in features %}
+            <label>{{ feat }}: </label>
+            <select name="{{ feat }}">
+                {% if feat == 'outlook' %}
+                    <option value="sunny">sunny</option>
+                    <option value="overcast">overcast</option>
+                    <option value="rain">rain</option>
+                {% elif feat == 'temperature' %}
+                    <option value="hot">hot</option>
+                    <option value="mild">mild</option>
+                    <option value="cool">cool</option>
+                {% elif feat == 'humidity' %}
+                    <option value="high">high</option>
+                    <option value="normal">normal</option>
+                {% elif feat == 'wind' %}
+                    <option value="weak">weak</option>
+                    <option value="strong">strong</option>
+                {% endif %}
+            </select><br>
+        {% endfor %}
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h2>Prediction: {{ prediction }}</h2>
+    {% endif %}
+</body>
+</html>
